@@ -1,11 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Cottage - Agara Village</title>
+  <meta name="description" content="Cozy countryside cottage rental in Agara Village, Georgia. Book your peaceful getaway with mountain views.">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">🏡</span>
+        <span>Cozy Cottage</span>
+      </a>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+
+      <nav class="nav">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" data-i18n="nav_home">Home</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#amenities" data-i18n="nav_amenities">Amenities</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button class="lang-btn" data-lang="ka" onclick="switchLanguage('ka')">KA</button>
+            <button class="lang-btn" data-lang="ru" onclick="switchLanguage('ru')">RU</button>
+          </div>
+
+          <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+
+          <button class="btn btn-primary btn-sm" onclick="openBookingModal()" data-i18n="nav_book">Book Now</button>
+          <a href="#contact" class="btn btn-primary btn-sm" data-i18n="nav_contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge" data-i18n="hero_badge">🏡 Vacation Rental</div>
+      <h1 data-i18n="hero_title">Escape to <span>Agara Village</span></h1>
+      <p data-i18n="hero_desc">Discover peace and comfort in our cozy countryside cottage surrounded by beautiful mountain views. Your perfect getaway awaits.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openBookingModal()" data-i18n="hero_book">Book Your Stay</button>
+        <a href="#gallery" class="btn btn-outline btn-lg" data-i18n="hero_learn">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">2</div>
+          <div class="stat-label" data-i18n="stat_bedrooms">Bedrooms</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4</div>
+          <div class="stat-label" data-i18n="stat_guests">Max Guests</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">📍</div>
+          <div class="stat-label" data-i18n="stat_location">Location</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="features_tag">Why Choose Us</span>
+        <h2 data-i18n="features_title">A Home Away From Home</h2>
+        <p data-i18n="features_desc">Everything you need for a relaxing and memorable stay in the Georgian countryside.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏡</div>
+          <h3 data-i18n="feature_1_title">Cozy Cottage</h3>
+          <p data-i18n="feature_1_desc">A warm and inviting single-story cottage with all the comforts of home.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏔️</div>
+          <h3 data-i18n="feature_2_title">Nature Views</h3>
+          <p data-i18n="feature_2_desc">Wake up to stunning mountain and nature views right from your window.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3 data-i18n="feature_3_title">Fully Equipped</h3>
+          <p data-i18n="feature_3_desc">Modern kitchen, AC, fast WiFi, and everything you need for a comfortable stay.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h3 data-i18n="feature_4_title">Private & Peaceful</h3>
+          <p data-i18n="feature_4_desc">Enjoy your own private fenced yard, balcony, and BBQ area in complete peace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="gallery_tag">Gallery</span>
+        <h2 data-i18n="gallery_title">See the Cottage</h2>
+        <p data-i18n="gallery_desc">Take a visual tour of our beautiful cottage and its surroundings.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="section section-alt" id="amenities">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="amenities_tag">Amenities</span>
+        <h2 data-i18n="amenities_title">Everything You Need</h2>
+        <p data-i18n="amenities_desc">We provide everything for a comfortable and enjoyable stay.</p>
+      </div>
+      <div class="amenities-list">
+        <div class="amenity-item">
+          <div class="amenity-icon">🛏️</div>
+          <span class="amenity-text" data-i18n="amenity_1">Two Comfortable Bedrooms</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🍳</div>
+          <span class="amenity-text" data-i18n="amenity_2">Fully Equipped Studio Kitchen</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">❄️</div>
+          <span class="amenity-text" data-i18n="amenity_3">Air Conditioning</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🛁</div>
+          <span class="amenity-text" data-i18n="amenity_4">Spacious Bathroom</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🧺</div>
+          <span class="amenity-text" data-i18n="amenity_5">Clean Bed Linen & Towels</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🌳</div>
+          <span class="amenity-text" data-i18n="amenity_6">Private Fenced Yard</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🏞️</div>
+          <span class="amenity-text" data-i18n="amenity_7">Cozy Balcony</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">⛰️</div>
+          <span class="amenity-text" data-i18n="amenity_8">Mountain & Nature Views</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🔥</div>
+          <span class="amenity-text" data-i18n="amenity_9">BBQ Area (Grill)</span>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">📶</div>
+          <span class="amenity-text" data-i18n="amenity_10">Free Wi-Fi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="booking_tag">Booking</span>
+        <h2 data-i18n="booking_title">Book Your Stay</h2>
+        <p data-i18n="booking_desc">Fill out the form below to reserve your dates. We'll confirm your booking shortly.</p>
+      </div>
+      <div class="form-section">
+        <div class="form-card">
+          <h3 data-i18n="booking_form_title">Send a Booking Request</h3>
+          <p data-i18n="booking_form_desc">Tell us your preferred dates and how many guests will be staying.</p>
+          <form onsubmit="handleBookingSubmit(event)">
+            <div class="form-group">
+              <label for="booking-name" data-i18n="form_name">Your Name</label>
+              <input type="text" id="booking-name" name="name" required data-i18n="form_name_placeholder">
+            </div>
+            <div class="form-group">
+              <label for="booking-email" data-i18n="form_email">Your Email</label>
+              <input type="email" id="booking-email" name="email" required data-i18n="form_email_placeholder">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="booking-phone" data-i18n="form_phone">Phone Number</label>
+                <input type="tel" id="booking-phone" name="phone" required data-i18n="form_phone_placeholder">
+              </div>
+              <div class="form-group">
+                <label for="booking-guests" data-i18n="form_guests">Number of Guests</label>
+                <select id="booking-guests" name="guests" required>
+                  <option value="" data-i18n="form_guests_placeholder"></option>
+                  <option value="1" data-i18n="form_guests_1">1 Guest</option>
+                  <option value="2" data-i18n="form_guests_2">2 Guests</option>
+                  <option value="3" data-i18n="form_guests_3">3 Guests</option>
+                  <option value="4" data-i18n="form_guests_4">4 Guests (Max)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="booking-date" data-i18n="form_date">Preferred Dates</label>
+              <input type="date" id="booking-date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="booking-message" data-i18n="form_message">Message</label>
+              <textarea id="booking-message" name="message" data-i18n="form_message_placeholder"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%" data-i18n="form_submit">Send Request</button>
+            <div class="form-message"></div>
+          </form>
+        </div>
+
+        <!-- Reviews Form -->
+        <div class="form-card" id="reviews">
+          <h3 data-i18n="reviews_form_title">Write a Review</h3>
+          <p data-i18n="reviews_form_desc">Share your experience to help other travelers.</p>
+          <form onsubmit="handleReviewSubmit(event)">
+            <div class="form-group">
+              <label for="review-name" data-i18n="review_name">Your Name</label>
+              <input type="text" id="review-name" name="name" required data-i18n="review_name_placeholder">
+            </div>
+            <div class="form-group">
+              <label for="review-email" data-i18n="review_email">Your Email</label>
+              <input type="email" id="review-email" name="email" required data-i18n="review_email_placeholder">
+            </div>
+            <div class="form-group">
+              <label for="review-date" data-i18n="review_date">Date of Stay</label>
+              <input type="date" id="review-date" name="stay_date" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="review_rating">Your Rating</label>
+              <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5">
+                <label for="star5">★</label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4">★</label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3">★</label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2">★</label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1">★</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="review-text" data-i18n="review_text">Your Review</label>
+              <textarea id="review-text" name="review" required data-i18n="review_text_placeholder"></textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-lg" style="width:100%" data-i18n="review_submit">Submit Review</button>
+            <div class="form-message"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="contact_tag">Contact</span>
+        <h2 data-i18n="contact_title">Get in Touch</h2>
+        <p data-i18n="contact_desc">We'd love to hear from you. Reach out with any questions or to book your stay.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail">
+              <h4 data-i18n="contact_location">Location</h4>
+              <a href="https://maps.google.com/?q=Agara+Village+Georgia" target="_blank" data-i18n="contact_location_val">Agara Village, Georgia</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div class="contact-detail">
+              <h4 data-i18n="contact_phone">Phone</h4>
+              <a href="tel:+995571053773">+995 571 05 37 73</a>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <a href="tel:+995571053773" class="btn btn-accent btn-sm" data-i18n="contact_call">Call Now</a>
+                <a href="https://wa.me/995571053773" target="_blank" class="btn btn-secondary btn-sm">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-detail">
+              <h4 data-i18n="contact_email">Booking & Reviews</h4>
+              <a href="mailto:meviyodoqi@gmail.com">meviyodoqi@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47428.96463936928!2d44.1424999!3d42.0363889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40444c6e8b9c7bdf%3A0x123456789abcdef!2sAgara%2C%20Georgia!5e0!3m2!1sen!2s!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Agara Village Map">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>🏡 Cozy Cottage</h3>
+          <p data-i18n="footer_desc">Experience the beauty and tranquility of the Georgian countryside in our cozy cottage.</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="footer_nav">Navigation</h4>
+          <ul>
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+            <li><a href="#amenities" data-i18n="nav_amenities">Amenities</a></li>
+            <li><a href="#booking" data-i18n="nav_booking">Booking</a></li>
+            <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="footer_contact">Contact Info</h4>
+          <ul>
+            <li><a href="tel:+995571053773">+995 571 05 37 73</a></li>
+            <li><a href="mailto:meviyodoqi@gmail.com">meviyodoqi@gmail.com</a></li>
+            <li><a href="https://maps.google.com/?q=Agara+Village+Georgia" target="_blank" data-i18n="contact_location_val">Agara Village, Georgia</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Cozy Cottage. <span data-i18n="footer_rights">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeBookingModal()">✕</button>
+      <h2 data-i18n="modal_title">Book Your Stay</h2>
+      <p data-i18n="modal_desc">Enter your details and we'll get back to you with availability.</p>
+      <form onsubmit="handleModalSubmit(event)">
+        <div class="form-group">
+          <label for="modalName" data-i18n="form_name">Your Name</label>
+          <input type="text" id="modalName" name="name" required data-i18n="form_name_placeholder">
+        </div>
+        <div class="form-group">
+          <label for="modalEmail" data-i18n="modal_email_label">Your Email</label>
+          <input type="email" id="modalEmail" name="email" required data-i18n="modal_email_placeholder">
+        </div>
+        <div class="form-group">
+          <label for="modalGuests" data-i18n="modal_guests_label">How many people will stay?</label>
+          <select id="modalGuests" name="guests" required>
+            <option value="1" data-i18n="modal_guests_1">1 Person</option>
+            <option value="2" data-i18n="modal_guests_2">2 People</option>
+            <option value="3" data-i18n="modal_guests_3">3 People</option>
+            <option value="4" data-i18n="modal_guests_4">4 People (Max)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modalDate" data-i18n="form_date">Preferred Dates</label>
+          <input type="date" id="modalDate" name="date" required>
+        </div>
+        <div class="form-group">
+          <label for="modalMessage" data-i18n="form_message">Message</label>
+          <textarea id="modalMessage" name="message" data-i18n="form_message_placeholder"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%" data-i18n="modal_submit">Send Request</button>
+        <div class="form-message" id="modalFormMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
